@@ -2,7 +2,7 @@
 
 A production-ready Qlik Sense extension for On-Demand App Generation (ODAG) with better UI, variable support, and mobile compatibility.
 
-[![Version](https://img.shields.io/badge/version-9.1.1-blue.svg)](https://github.com/undsoul/qlik-odag-extension/releases)
+[![Version](https://img.shields.io/badge/version-9.2.13-blue.svg)](https://github.com/undsoul/qlik-odag-extension/releases)
 [![Qlik Cloud](https://img.shields.io/badge/Qlik-Cloud-green.svg)](https://www.qlik.com/us/products/qlik-sense)
 [![On-Premise](https://img.shields.io/badge/Qlik-On--Premise-green.svg)](https://www.qlik.com/us/products/qlik-sense)
 [![License](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
@@ -26,13 +26,17 @@ A production-ready Qlik Sense extension for On-Demand App Generation (ODAG) with
 ## View Modes
 
 ### List View (Default)
+
 Manage multiple ODAG apps with side-by-side preview:
+
 - Apps list on left, embedded preview on right
 - Auto-show new apps when ready
 - Delete all or individual apps
 
 ### Dynamic View
+
 Always shows the latest app only:
+
 - Auto-deletes old apps when new one succeeds
 - Auto-refresh when selections change
 - Variable change detection
@@ -47,13 +51,14 @@ Always shows the latest app only:
 - **Selection Validation**: Row limits, field bindings, app limits
 - **Auto-Refresh**: Regenerates app when selections change
 - **Multilingual**: EN, TR, ES, CN, AR
-- **Zero Dependencies**: Pure vanilla JavaScript
+- **Zero Runtime Dependencies**: Pure vanilla JavaScript
 
 ---
 
 ## Installation
 
 ### Qlik Cloud
+
 1. Download ZIP from [Releases](https://github.com/undsoul/qlik-odag-extension/releases)
 2. Management Console → Extensions → Add
 3. Upload ZIP file
@@ -61,18 +66,41 @@ Always shows the latest app only:
 **CSP Required:** Add `cdn.jsdelivr.net` to script-src, style-src, font-src
 
 ### On-Premise
+
 1. Download ZIP
 2. QMC → Extensions → Import
 3. Approve extension
+
+## Local Build and Packaging
+
+Requires Node.js 18.10 or newer.
+
+```bash
+npm install
+npm run lint
+npm run pack:dev
+npm run pack:prod
+```
+
+Useful commands:
+
+- `npm run build` - stage the extension in `dist/OdagExtension`
+- `npm run post-build` - inject build metadata and synchronize the staged `.qext` version
+- `npm run validate` - verify staged files, version alignment, and token replacement
+- `npm run zip` - create `qlik-odag-extension-v<version>.zip`
+
+`npm run pack:prod` runs build, post-build, validation, and ZIP packaging in sequence.
 
 ---
 
 ## Configuration
 
 ### Required
+
 - **ODAG Link ID**: 24-char (Cloud) or 36-char GUID (On-Premise)
 
 ### Optional
+
 - **View Mode**: List View or Dynamic View
 - **Embed Mode**: classic/app, analytics/sheet, classic/sheet
 - **Template Sheet ID**: Show specific sheet
@@ -92,6 +120,7 @@ Always shows the latest app only:
 ```
 
 **Why:**
+
 - List View layout doesn't fit mobile screens
 - `classic/app` mode causes popup issues on mobile
 - `analytics/sheet` is the only working mode
@@ -101,15 +130,19 @@ Always shows the latest app only:
 ## Troubleshooting
 
 ### Invalid ODAG Link ID
+
 - Cloud: 24 characters (e.g., `602c0332db186b0001f7dc38`)
 - On-Premise: 36 characters GUID
 
 ### Variable Changes Not Detected
+
 - Don't include `$()` in variable names
 - Names are case-sensitive
 
 ### App Generation Fails
+
 Check console (F12):
+
 - Selection required → Make selections
 - Row limit exceeded → Reduce scope
 - App limit reached → Delete old apps

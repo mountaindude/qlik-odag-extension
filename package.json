@@ -1,0 +1,59 @@
+{
+  "name": "qlik-odag-extension",
+  "version": "9.2.13",
+  "type": "module",
+  "description": "Qlik Sense ODAG extension with modern npm-based build, packaging, and validation tooling.",
+  "license": "MIT",
+  "author": "MuchachoAI",
+  "contributors": [
+    {
+      "name": "Göran Sander",
+      "url": "https://github.com/mountaindude"
+    }
+  ],
+  "homepage": "https://github.com/undsoul/qlik-odag-extension#readme",
+  "bugs": {
+    "url": "https://github.com/undsoul/qlik-odag-extension/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/undsoul/qlik-odag-extension.git"
+  },
+  "keywords": [
+    "qlik",
+    "qliksense",
+    "odag",
+    "extension",
+    "amd"
+  ],
+  "engines": {
+    "node": ">=18.10.0"
+  },
+  "files": [
+    "dist",
+    "OdagExtension",
+    "scripts"
+  ],
+  "scripts": {
+    "build": "cross-env BUILD_TYPE=development node scripts/build-extension.mjs",
+    "build:dist": "cross-env BUILD_TYPE=production node scripts/build-extension.mjs",
+    "lint": "eslint OdagExtension scripts eslint.config.js",
+    "lint:fix": "eslint OdagExtension scripts eslint.config.js --fix",
+    "format": "prettier --write \"./**/*.{js,mjs,cjs,css,json,md}\"",
+    "format:check": "prettier --check \"./**/*.{js,mjs,cjs,css,json,md}\"",
+    "post-build": "node scripts/post-build.mjs",
+    "validate": "node scripts/validate-extension.mjs",
+    "zip": "node scripts/zip-extension.mjs",
+    "pack:dev": "cross-env BUILD_TYPE=development npm run build && cross-env BUILD_TYPE=development npm run post-build && npm run validate && npm run zip",
+    "pack:prod": "cross-env BUILD_TYPE=production npm run build:dist && cross-env BUILD_TYPE=production npm run post-build && npm run validate && npm run zip"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "archiver": "^7.0.1",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.1.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.4.0",
+    "prettier": "^3.8.1"
+  }
+}

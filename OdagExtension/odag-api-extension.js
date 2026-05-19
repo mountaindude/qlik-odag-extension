@@ -19,7 +19,26 @@ define([
 function(qlik, DOM, HTTP, DOMPurify, properties, ApiService, StateManager, CONSTANTS, Validators, ErrorHandler, Language, DeviceDetector, EventHandlers, PayloadBuilder, ViewManager) {
     'use strict';
 
-    console.log('🔄 ODAG Extension v9.2.13 LOADED - Vanilla JS migration');
+    const BUILD_METADATA = {
+        type: '__BUILD_TYPE__',
+        version: '__PACKAGE_VERSION__',
+        date: '__BUILD_DATE__',
+        fallbackType: 'development',
+        fallbackVersion: '9.2.13',
+        fallbackDate: 'local-source'
+    };
+
+    if (BUILD_METADATA.type === '__BUILD' + '_TYPE__') {
+        BUILD_METADATA.type = BUILD_METADATA.fallbackType;
+    }
+    if (BUILD_METADATA.version === '__PACKAGE' + '_VERSION__') {
+        BUILD_METADATA.version = BUILD_METADATA.fallbackVersion;
+    }
+    if (BUILD_METADATA.date === '__BUILD' + '_DATE__') {
+        BUILD_METADATA.date = BUILD_METADATA.fallbackDate;
+    }
+
+    console.log('🔄 ODAG Extension v' + BUILD_METADATA.version + ' LOADED - Vanilla JS migration (' + BUILD_METADATA.type + ', ' + BUILD_METADATA.date + ')');
 
     // ========== ENVIRONMENT DETECTION (RUNS IMMEDIATELY ON MODULE LOAD) ==========
     // This MUST run before properties panel is rendered, so we detect it at module level
